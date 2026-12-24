@@ -44,7 +44,7 @@ export async function seedInitialInterviews(): Promise<void> {
                 techstack: ["React", "Next.js", "Tailwind CSS"],
                 type: "Technical",
                 finalized: false,
-                coverImage: "https://images.unsplash.com/photo-1542401978-a9e4e6f02e71?w=600&auto=format&fit=crop&q=80",
+                coverImage: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=600&auto=format&fit=crop&q=80",
                 questions: [
                     "What is the difference between Server Components and Client Components in Next.js?",
                     "How does the useEffect dependency array work, and what are common pitfalls with infinite loops?",

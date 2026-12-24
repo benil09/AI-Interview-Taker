@@ -1,7 +1,8 @@
 import { Request, Response } from "express";
 import mongoose from "mongoose";
-import { generateFeedbackFromTranscript } from "../services/gemini.services.js";
+import { generateFeedbackFromTranscript } from "../services/llm.service.js";
 import Feedback from "../models/feedback.model.js";
+import InterviewModel from "../models/interview.model.js";
 import { connectDB } from "../config/db.js";
 
 async function checkDbConnection(res: Response): Promise<boolean> {
@@ -63,6 +64,8 @@ export async function createFeedback(req: Request, res: Response): Promise<void>
                 doc = await Feedback.create(payload);
             }
         }
+
+        await InterviewModel.findByIdAndUpdate(interviewId, { finalized: true });
 
         res.status(200).json({success:true ,feedbackId: doc!._id.toString(), message: "Feedback created successfully", data: doc})
         

@@ -52,6 +52,7 @@ function InterviewRoomContent({
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [submittingFeedback, setSubmittingFeedback] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
     async function load() {
@@ -303,21 +304,34 @@ ${questionsList}`;
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Left Column: Interview Details & Questions */}
           <div className="space-y-6">
-            <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-              <span className="rounded-md bg-secondary px-2.5 py-0.5 text-xs font-semibold text-secondary-foreground">
-                {interview?.level}
-              </span>
-              <h1 className="mt-2 text-2xl font-bold text-foreground">{interview?.role}</h1>
+            <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+              {interview?.coverImage && !imgError && (
+                <div className="relative h-32 w-full overflow-hidden bg-muted">
+                  <img
+                    src={interview.coverImage}
+                    alt={`${interview.role} cover`}
+                    onError={() => setImgError(true)}
+                    className="h-full w-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-card/85 via-transparent to-transparent" />
+                </div>
+              )}
+              <div className="p-6">
+                <span className="rounded-md bg-secondary px-2.5 py-0.5 text-xs font-semibold text-secondary-foreground">
+                  {interview?.level}
+                </span>
+                <h1 className="mt-2 text-2xl font-bold text-foreground">{interview?.role}</h1>
 
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {interview?.techstack?.map((tech, idx) => (
-                  <span
-                    key={idx}
-                    className="rounded-md border border-border bg-muted/60 px-2 py-0.5 text-xs font-medium text-muted-foreground"
-                  >
-                    {tech}
-                  </span>
-                ))}
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {interview?.techstack?.map((tech, idx) => (
+                    <span
+                      key={idx}
+                      className="rounded-md border border-border bg-muted/60 px-2 py-0.5 text-xs font-medium text-muted-foreground"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
 
